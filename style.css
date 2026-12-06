@@ -1,85 +1,64 @@
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
-  background-color: #f3d9e4;
-  margin: 0;
-  padding: 0;
+/* Veloura — shared styles */
+:root { --ink:#302927; --muted:#665651; --rose:#925b62; --blush:#f3d9e4; --cream:#faf5f0; --line:#ead9d5; }
+* { box-sizing:border-box; }
+body { font-family:Arial,Helvetica,sans-serif; line-height:1.6; background:var(--blush); color:var(--ink); margin:0; padding:0; }
+main { max-width:800px; margin:40px auto; background:white; padding:30px; border-radius:10px; }
+h1 { color:var(--ink); text-align:center; line-height:1.2; }
+h2 { color:#444; margin-top:40px; line-height:1.3; }
+p { margin-bottom:15px; }
+ul { padding-left:20px; } ol { padding-left:25px; } li { margin-bottom:10px; }
+a { color:var(--rose); text-decoration:none; } a:hover { text-decoration:underline; }
+a:focus-visible, button:focus-visible { outline:3px solid var(--rose); outline-offset:4px; }
+img { max-width:100%; height:auto; }
+.container { width:min(1100px, 92%); margin-inline:auto; }
+.site-header { background:#fffaf8; border-bottom:1px solid var(--line); }
+.header-inner { display:flex; align-items:center; gap:24px; min-height:76px; }
+.logo { margin-right:auto; font:italic 700 32px Georgia,serif; }
+.logo a { color:var(--ink); }
+.main-nav,.footer-nav { display:flex; gap:20px; flex-wrap:wrap; }
+.main-nav a { color:var(--ink); }
+.language-switcher { white-space:nowrap; font-size:14px; }
+.nav-toggle { display:none; border:1px solid var(--line); background:white; border-radius:6px; padding:6px 12px; font-size:22px; color:var(--ink); cursor:pointer; }
+/* Only the homepage main element loses the article-style white wrapper. */
+main:has(> .hero) { max-width:none; margin:0; padding:0; background:transparent; border-radius:0; }
+.hero { background:linear-gradient(135deg,#f3d9e4,#faf0e6); padding:76px 0; text-align:center; }
+.hero-text { max-width:720px; margin:auto; }
+.hero h1 { font:400 clamp(36px,6vw,60px)/1.15 Georgia,serif; margin:0 0 20px; }
+.hero p { font-size:19px; color:var(--muted); margin:0 0 28px; }
+.btn-primary,.btn-secondary { display:inline-block; padding:12px 24px; border-radius:7px; font-weight:bold; }
+.btn-primary { background:var(--rose); color:white; }
+.btn-secondary { border:1px solid var(--rose); }
+.section { padding:48px 0; background:#fffaf8; }
+.section:nth-of-type(3) { background:var(--cream); }
+.section-header { text-align:center; margin-bottom:26px; }
+.section-header h2 { font:400 32px/1.25 Georgia,serif; margin:0 0 10px; }
+.section-header p { color:var(--muted); margin:0; }
+.grid { display:grid; gap:20px; }
+.grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.card { background:white; border:1px solid var(--line); border-radius:12px; padding:24px; box-shadow:0 4px 16px #56352a08; }
+.card h3 { font:600 22px/1.3 Georgia,serif; margin:14px 0 10px; }
+.card h3 a { color:var(--ink); }
+.card p { color:var(--muted); margin:0; }
+.badge { display:inline-block; background:#f4e3e7; color:#754650; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:bold; }
+.badge--green { background:#e4ebe1; color:#405c43; }
+.badge--pink { background:#f6e2e8; }
+.article-list { background:white; padding:22px 30px 22px 44px; border:1px solid var(--line); border-radius:10px; margin:0 auto; max-width:850px; }
+.article-list li { margin-bottom:12px; font-size:17px; }
+.article-list a { font-weight:bold; }
+.section--soft { background:#f0dfe0; }
+.section--soft .section-header { margin:0 auto; max-width:680px; }
+.site-footer { background:#fffaf8; border-top:1px solid var(--line); padding:24px 0; color:var(--muted); font-size:14px; }
+.footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.footer-inner p { margin:0; }
+@media(max-width:700px) {
+ main { margin:16px; padding:20px; }
+ .header-inner { flex-wrap:wrap; gap:12px; padding:12px 0; }
+ .nav-toggle { display:block; }
+ .main-nav { display:none; order:4; width:100%; padding:10px 0; flex-direction:column; gap:12px; }
+ .main-nav.open { display:flex; }
+ .hero { padding:48px 0; }
+ .grid-3 { grid-template-columns:1fr; }
+ .section { padding:34px 0; }
+ .article-list { padding:20px 20px 20px 36px; }
+ .footer-inner { flex-direction:column; text-align:center; }
 }
-
-main {
-  max-width: 800px;
-  margin: 40px auto;
-  background: white;
-  padding: 30px;
-  border-radius: 10px;
-}
-
-h1 {
-  color: #2c2c2c;
-  text-align: center;
-}
-
-h2 {
-  color: #444;
-  margin-top: 40px;
-}
-
-p {
-  margin-bottom: 15px;
-}
-
-ul {
-  padding-left: 20px;
-}
-
-ol {
-  padding-left: 25px;
-}
-
-li {
-  margin-bottom: 10px;
-}
-
-a {
-  color: #c46a6a;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-
-  .article-list {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    margin-top: 30px;
-}
-
-.article-list li {
-    margin-bottom: 12px;
-    font-size: 18px;
-}
-
-.article-list a {
-    font-weight: bold;
-}
-
-<header class="site-header">
-  <div class="container header-inner">
-    <div class="logo">
-      <a href="index.html">Veloura</a>
-    </div>
-
-    <nav class="main-nav" id="mainNav">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-
-    <div class="language-switcher">
-      <a href="index.html">EN</a> |
-      <a href="ro/index.html">RO</a>
-    </div>
-
-  </div>
-</header>
